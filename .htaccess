@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# Direct PHP files ko rewrite se bachao
+RewriteCond %{THE_REQUEST} \s/+(.+\.php) [NC]
+RewriteRule ^ %1 [L]
+
+# Agar file ya folder exist karta hai to rewrite mat karo
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Baaki sab index.php ko bhejo
+RewriteRule ^ index.php [L,QSA]
